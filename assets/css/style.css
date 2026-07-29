@@ -1,0 +1,15 @@
+body {
+    background-color: #f8f9fa;
+    font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+}
+
+.main-content {
+    min-height: calc(100vh - 120px);
+}
+
+.footer {
+    background: #212529;
+    color: white;
+    text-align: center;
+    padding: 15px;
+}
