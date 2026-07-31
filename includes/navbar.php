@@ -26,16 +26,34 @@
                 <?php if(isset($_SESSION["user_id"])): ?>
 
                     <li class="nav-item">
-                        <a class="nav-link" href="<?php echo BASE_URL; ?>dashboard/dashboard.php">
-                        Dashboard
-                        </a>
-                    </li>
+        <a class="nav-link" href="<?php echo BASE_URL; ?>dashboard/dashboard.php">
+            Dashboard
+        </a>
+    </li>
 
-                    <li class="nav-item">
-                        <a class="nav-link" href="<?php echo BASE_URL; ?>auth/logout.php">
-                        Logout
-                        </a>
-                    </li>
+    <li class="nav-item">
+        <a class="nav-link" href="<?php echo BASE_URL; ?>jobs/view_applications.php">
+            Applications
+        </a>
+    </li>
+
+    <li class="nav-item">
+        <a class="nav-link" href="<?php echo BASE_URL; ?>jobs/create_application.php">
+            Add Application
+        </a>
+    </li>
+
+    <li class="nav-item">
+        <a class="nav-link" href="<?php echo BASE_URL; ?>profile/profile.php">
+            Profile
+        </a>
+    </li>
+
+    <li class="nav-item">
+        <a class="nav-link text-danger" href="<?php echo BASE_URL; ?>auth/logout.php">
+            Logout
+        </a>
+    </li>
 
                 <?php else: ?>
 

@@ -5,17 +5,11 @@ require_once "../config/database.php";
 require_once "../includes/header.php";
 require_once "../includes/navbar.php";
 
-$sql = "SELECT * FROM job_applications
-        WHERE user_id = :user_id
-        ORDER BY created_at DESC";
-
-$stmt = $conn->prepare($sql);
-
-$stmt->bindParam(":user_id", $_SESSION["user_id"]);
-
-$stmt->execute();
-
-$applications = $stmt->fetchAll(PDO::FETCH_ASSOC);
+/*
+|--------------------------------------------------------------------------
+| Status Badge Helper
+|--------------------------------------------------------------------------
+*/
 
 function getStatusBadge($status)
 {
@@ -52,6 +46,87 @@ function getStatusBadge($status)
             return '<span class="badge bg-secondary">Unknown</span>';
     }
 }
+
+/*
+|--------------------------------------------------------------------------
+| Pagination
+|--------------------------------------------------------------------------
+*/
+
+// Current Page
+$page = isset($_GET["page"]) ? (int) $_GET["page"] : 1;
+
+if ($page < 1) {
+    $page = 1;
+}
+
+// Records Per Page
+$recordsPerPage = 10;
+
+// Offset
+$offset = ($page - 1) * $recordsPerPage;
+
+/*
+|--------------------------------------------------------------------------
+| Count Total Records
+|--------------------------------------------------------------------------
+*/
+
+$countQuery = $conn->prepare("
+    SELECT COUNT(*)
+    FROM job_applications
+    WHERE user_id = :user_id
+");
+
+$countQuery->bindValue(
+    ":user_id",
+    $_SESSION["user_id"],
+    PDO::PARAM_INT
+);
+
+$countQuery->execute();
+
+$totalRecords = $countQuery->fetchColumn();
+
+$totalPages = ceil($totalRecords / $recordsPerPage);
+
+/*
+|--------------------------------------------------------------------------
+| Fetch Applications
+|--------------------------------------------------------------------------
+*/
+
+$sql = "
+SELECT *
+FROM job_applications
+WHERE user_id = :user_id
+ORDER BY created_at DESC
+LIMIT :limit OFFSET :offset
+";
+
+$stmt = $conn->prepare($sql);
+
+$stmt->bindValue(
+    ":user_id",
+    $_SESSION["user_id"],
+    PDO::PARAM_INT
+);
+
+$stmt->bindValue(
+    ":limit",
+    $recordsPerPage,
+    PDO::PARAM_INT
+);
+
+$stmt->bindValue(
+    ":offset",
+    $offset,
+    PDO::PARAM_INT
+);
+
+$stmt->execute();
+
+$applications = $stmt->fetchAll(PDO::FETCH_ASSOC);
 
 ?>
 
@@ -207,6 +282,69 @@ No Applications Found
 </table>
 
 </div>
+
+<?php if ($totalPages > 1): ?>
+
+<nav class="mt-4">
+
+    <ul class="pagination justify-content-center">
+
+        <!-- Previous -->
+
+        <?php if ($page > 1): ?>
+
+            <li class="page-item">
+
+                <a class="page-link"
+                   href="?page=<?= $page - 1; ?>">
+
+                    Previous
+
+                </a>
+
+            </li>
+
+        <?php endif; ?>
+
+        <!-- Page Numbers -->
+
+        <?php for ($i = 1; $i <= $totalPages; $i++): ?>
+
+            <li class="page-item <?= ($page == $i) ? 'active' : ''; ?>">
+
+                <a class="page-link"
+                   href="?page=<?= $i; ?>">
+
+                    <?= $i; ?>
+
+                </a>
+
+            </li>
+
+        <?php endfor; ?>
+
+        <!-- Next -->
+
+        <?php if ($page < $totalPages): ?>
+
+            <li class="page-item">
+
+                <a class="page-link"
+                   href="?page=<?= $page + 1; ?>">
+
+                    Next
+
+                </a>
+
+            </li>
+
+        <?php endif; ?>
+
+    </ul>
+
+</nav>
+
+<?php endif; ?>
 
 <?php
 
