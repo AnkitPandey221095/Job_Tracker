@@ -3,7 +3,7 @@
 require_once "../includes/auth_check.php";
 require_once "../config/database.php";
 require_once "../includes/header.php";
-require_once "../includes/navbar.php";
+require_once "../includes/sidebar.php";
 
 $userId = $_SESSION["user_id"];
 
@@ -138,176 +138,227 @@ function getStatusBadge($status)
 
 
 
-<div class="container my-5">
+<div class="main-content">
 
-<h2 class="mb-4">
+    <!-- Dashboard Header -->
 
-Welcome,
+    <div class="dashboard-header">
 
-<?= htmlspecialchars($_SESSION["user_name"]); ?>
+        <div>
 
-👋
+            <h2 class="dashboard-title">
+                Welcome back,
+                <span><?= htmlspecialchars($_SESSION["user_name"]); ?></span>
+                👋
+            </h2>
 
-</h2>
+            <p class="dashboard-subtitle">
+                Here's an overview of your job search progress.
+            </p>
 
-<div class="row">
+        </div>
 
-<div class="col-md-4 mb-4">
+        <a href="<?php echo BASE_URL; ?>jobs/create_application.php"
+           class="btn btn-primary rounded-pill px-4">
 
-<div class="card shadow border-0">
+            <i class="bi bi-plus-circle-fill me-2"></i>
 
-<div class="card-body">
+            Add Application
 
-<h6>Total Applications</h6>
+        </a>
 
-<h2>
+    </div>
 
-<?= $totalApplications ?>
+    <!-- Statistics -->
 
-</h2>
+    <div class="row g-4 mb-5">
+
+        <div class="col-lg-3 col-md-6">
+
+            <div class="stats-card">
+
+                <div class="stats-icon bg-primary-subtle">
+
+                    <i class="bi bi-briefcase-fill text-primary"></i>
+
+                </div>
+
+                <div>
+
+                    <h6>Total Applications</h6>
+
+                    <h2><?= $totalApplications ?></h2>
+
+                </div>
+
+            </div>
+
+        </div>
+
+        <div class="col-lg-3 col-md-6">
+
+            <div class="stats-card">
+
+                <div class="stats-icon bg-success-subtle">
+
+                    <i class="bi bi-send-fill text-success"></i>
+
+                </div>
+
+                <div>
+
+                    <h6>Applied</h6>
+
+                    <h2><?= $appliedCount ?></h2>
+
+                </div>
+
+            </div>
+
+        </div>
+
+        <div class="col-lg-3 col-md-6">
+
+            <div class="stats-card">
+
+                <div class="stats-icon bg-warning-subtle">
+
+                    <i class="bi bi-calendar-check-fill text-warning"></i>
+
+                </div>
+
+                <div>
+
+                    <h6>Interview</h6>
+
+                    <h2><?= $interviewCount ?></h2>
+
+                </div>
+
+            </div>
+
+        </div>
+
+        <div class="col-lg-3 col-md-6">
+
+            <div class="stats-card">
+
+                <div class="stats-icon bg-info-subtle">
+
+                    <i class="bi bi-award-fill text-info"></i>
+
+                </div>
+
+                <div>
+
+                    <h6>Offers</h6>
+
+                    <h2><?= $offerCount ?></h2>
+
+                </div>
+
+            </div>
+
+        </div>
+
+        <div class="col-lg-3 col-md-6">
+
+            <div class="stats-card">
+
+                <div class="stats-icon bg-danger-subtle">
+
+                    <i class="bi bi-x-circle-fill text-danger"></i>
+
+                </div>
+
+                <div>
+
+                    <h6>Rejected</h6>
+
+                    <h2><?= $rejectCount ?></h2>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+    <!-- Recent Applications -->
+
+    <div class="dashboard-table">
+
+        <div class="table-header">
+
+            <h4>Recent Applications</h4>
+
+        </div>
+
+        <div class="table-responsive">
+
+            <table class="table align-middle mb-0">
+
+                <thead>
+
+                    <tr>
+
+                        <th>Company</th>
+
+                        <th>Position</th>
+
+                        <th>Status</th>
+
+                        <th>Applied Date</th>
+
+                    </tr>
+
+                </thead>
+
+                <tbody>
+
+                    <?php foreach($recentApplications as $app): ?>
+
+                        <tr>
+
+                            <td>
+
+                                <strong>
+
+                                    <?= htmlspecialchars($app["company_name"]); ?>
+
+                                </strong>
+
+                            </td>
+
+                            <td>
+
+                                <?= htmlspecialchars($app["job_title"]); ?>
+
+                            </td>
+
+                            <td>
+
+                                <?= getStatusBadge($app["status"]); ?>
+
+                            </td>
+
+                            <td>
+
+                                <?= date("d M Y",strtotime($app["date_applied"])); ?>
+
+                            </td>
+
+                        </tr>
+
+                    <?php endforeach; ?>
+
+                </tbody>
+
+            </table>
+
+        </div>
+
+    </div>
 
 </div>
-
-</div>
-
-</div>
-
-<!--  -->
-
-<div class="col-md-4 mb-4">
-
-<div class="card shadow border-0">
-
-<div class="card-body">
-
-<h6>Applied</h6>
-
-<h2>
-
-<?= $appliedCount ?>
-
-</h2>
-
-</div>
-
-</div>
-
-</div>
-
-
-<!--  -->
-
-<div class="col-md-4 mb-4">
-
-<div class="card shadow border-0">
-
-<div class="card-body">
-
-<h6>Interview Phase</h6>
-
-<h2>
-
-<?= $interviewCount ?>
-
-</h2>
-
-</div>
-
-</div>
-
-</div>
-
-<!--  -->
-
-<div class="col-md-4 mb-4">
-
-<div class="card shadow border-0">
-
-<div class="card-body">
-
-<h6>Total Offers</h6>
-
-<h2>
-
-<?= $offerCount ?>
-
-</h2>
-
-</div>
-
-</div>
-
-</div>
-
-<!--  -->
-
-<div class="col-md-4 mb-4">
-
-<div class="card shadow border-0">
-
-<div class="card-body">
-
-<h6>Total Rejections</h6>
-
-<h2>
-
-<?= $rejectCount ?>
-
-</h2>
-
-</div>
-
-</div>
-
-</div>
-
-
-<div class="card shadow">
-
-<div class="card-header">
-
-Recent Applications
-
-</div>
-
-<div class="card-body">
-
-<table class="table">
-
-<thead>
-
-<tr>
-
-<th>Company</th>
-
-<th>Position</th>
-
-<th>Status</th>
-
-<th>Applied</th>
-
-</tr>
-
-</thead>
-
-<tbody>
-
-<?php foreach($recentApplications as $app): ?>
-
-<tr>
-
-<td><?= htmlspecialchars($app["company_name"]); ?></td>
-
-<td><?= htmlspecialchars($app["job_title"]); ?></td>
-
-<td><?= getStatusBadge($app["status"]); ?></td>
-
-<td>
-
-<?= date("d M Y",strtotime($app["date_applied"])); ?>
-
-</td>
-
-</tr>
-
-<?php endforeach; ?>

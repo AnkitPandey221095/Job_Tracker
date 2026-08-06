@@ -1,0 +1,114 @@
+body{
+    font-family:'Poppins',sans-serif;
+    background:#f8fafc;
+}
+
+.custom-navbar{
+
+    background:#ffffff;
+
+    padding:14px 0;
+
+    box-shadow:0 4px 20px rgba(0,0,0,.06);
+
+    transition:.3s;
+
+}
+
+.logo{
+
+    font-size:1.5rem;
+
+    font-weight:700;
+
+    color:#111827 !important;
+
+    text-decoration:none;
+
+}
+
+.logo span{
+
+    color:#4f46e5;
+
+}
+
+.logo i{
+
+    color:#4f46e5;
+
+    margin-right:8px;
+
+}
+
+.navbar-nav .nav-link{
+
+    color:#475569 !important;
+
+    font-weight:500;
+
+    margin:0 10px;
+
+    position:relative;
+
+    transition:.3s;
+
+}
+
+.navbar-nav .nav-link:hover{
+
+    color:#4f46e5 !important;
+
+}
+
+.navbar-nav .nav-link::after{
+
+    content:"";
+
+    position:absolute;
+
+    left:0;
+
+    bottom:-4px;
+
+    width:0;
+
+    height:2px;
+
+    background:#4f46e5;
+
+    transition:.3s;
+
+}
+
+.navbar-nav .nav-link:hover::after{
+
+    width:100%;
+
+}
+
+.btn-primary{
+
+    background:#4f46e5;
+
+    border:none;
+
+}
+
+.btn-primary:hover{
+
+    background:#4338ca;
+
+}
+
+.btn-danger{
+
+    border-radius:50px;
+
+}
+
+.navbar-toggler{
+
+    color:#111827;
+
+}
