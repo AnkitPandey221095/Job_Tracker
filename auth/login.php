@@ -72,25 +72,80 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
 
 
 
-<div class="container mt-5">
+<div class="auth-page">
 
-    <div class="row justify-content-center">
+    <div class="container">
 
-        <div class="col-md-6">
+        <div class="row justify-content-center align-items-center min-vh-100">
 
-            <div class="card shadow">
+            <!-- Left Side -->
 
-                <div class="card-header text-center">
+            <div class="col-lg-6 d-none d-lg-block">
 
-                    <h3>Login</h3>
+                <div class="auth-left">
+
+                    <span class="hero-badge">
+                        🚀 Welcome Back
+                    </span>
+
+                    <h1>
+                        Continue Your Job Search Journey
+                    </h1>
+
+                    <p>
+
+                        Track applications, interviews and offers
+                        from one beautiful dashboard.
+
+                    </p>
+
+                    <div class="auth-stats">
+
+                        <div class="stat-item">
+
+                            <h3>500+</h3>
+
+                            <span>Applications Tracked</span>
+
+                        </div>
+
+                        <div class="stat-item">
+
+                            <h3>98%</h3>
+
+                            <span>User Satisfaction</span>
+
+                        </div>
+
+                    </div>
 
                 </div>
 
-                <div class="card-body">
+            </div>
+
+            <!-- Login Card -->
+
+            <div class="col-lg-5 col-md-8">
+
+                <div class="auth-card">
+
+                    <div class="text-center mb-4">
+
+                        <h2>Login</h2>
+
+                        <p class="text-muted">
+
+                            Sign in to continue
+
+                        </p>
+
+                    </div>
 
                     <?php if(!empty($error)): ?>
 
                         <div class="alert alert-danger">
+
+                            <i class="bi bi-exclamation-circle-fill"></i>
 
                             <?php echo $error; ?>
 
@@ -98,23 +153,38 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
 
                     <?php endif; ?>
 
-                    <form action="" method="POST" novalidate>
+                    <form method="POST" novalidate>
+
+                        <!-- Email -->
 
                         <div class="mb-3">
 
                             <label class="form-label">
 
-                                Email
+                                Email Address
 
                             </label>
 
-                            <input
-                                type="email"
-                                name="email"
-                                class="form-control"
-                                required>
+                            <div class="input-group">
+
+                                <span class="input-group-text">
+
+                                    <i class="bi bi-envelope"></i>
+
+                                </span>
+
+                                <input
+                                    type="email"
+                                    name="email"
+                                    class="form-control"
+                                    placeholder="Enter your email"
+                                    required>
+
+                            </div>
 
                         </div>
+
+                        <!-- Password -->
 
                         <div class="mb-3">
 
@@ -124,17 +194,65 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
 
                             </label>
 
-                            <input
-                                type="password"
-                                name="password"
-                                class="form-control"
-                                required>
+                            <div class="input-group">
+
+                                <span class="input-group-text">
+
+                                    <i class="bi bi-lock"></i>
+
+                                </span>
+
+                                <input
+                                    type="password"
+                                    id="password"
+                                    name="password"
+                                    class="form-control"
+                                    placeholder="Enter your password"
+                                    required>
+
+                                <button
+                                    class="btn btn-light border"
+                                    type="button"
+                                    onclick="togglePassword()">
+
+                                    <i id="eyeIcon" class="bi bi-eye"></i>
+
+                                </button>
+
+                            </div>
+
+                        </div>
+
+                        <div class="d-flex justify-content-between mb-4">
+
+                            <div class="form-check">
+
+                                <input
+                                    class="form-check-input"
+                                    type="checkbox"
+                                    id="remember">
+
+                                <label
+                                    class="form-check-label"
+                                    for="remember">
+
+                                    Remember me
+
+                                </label>
+
+                            </div>
+
+                            <a href="forgot_password.php">
+
+                                Forgot Password?
+
+                            </a>
 
                         </div>
 
                         <button
                             type="submit"
-                            class="btn btn-primary w-100">
+                            class="btn btn-primary w-100 auth-btn">
 
                             Login
 
@@ -142,11 +260,13 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
 
                     </form>
 
-                    <div class="text-center mt-3">
+                    <div class="text-center mt-4">
 
-                        <a href="forgot_password.php">
+                        Don't have an account?
 
-                            Forgot Password?
+                        <a href="register.php">
+
+                            Register
 
                         </a>
 
@@ -162,8 +282,30 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
 
 </div>
 
-<?php
+<script>
 
-require_once "../includes/footer.php";
+function togglePassword(){
 
-?>
+    const password=document.getElementById("password");
+
+    const eye=document.getElementById("eyeIcon");
+
+    if(password.type==="password"){
+
+        password.type="text";
+
+        eye.classList.replace("bi-eye","bi-eye-slash");
+
+    }else{
+
+        password.type="password";
+
+        eye.classList.replace("bi-eye-slash","bi-eye");
+
+    }
+
+}
+
+</script>
+
+<?php require_once "../includes/footer.php"; ?>

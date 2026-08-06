@@ -1,0 +1,75 @@
+/* ==========================
+   FOOTER
+========================== */
+
+.footer{
+
+    background:#ffffff;
+
+    margin-top:80px;
+
+    padding:35px 0;
+
+    border-top:1px solid #e5e7eb;
+
+}
+
+.footer-logo{
+
+    font-weight:700;
+
+    color:#111827;
+
+}
+
+.footer-logo span{
+
+    color:#4f46e5;
+
+}
+
+.footer-logo i{
+
+    color:#4f46e5;
+
+    margin-right:6px;
+
+}
+
+.footer-text{
+
+    color:#64748b;
+
+    font-size:.95rem;
+
+    margin-top:10px;
+
+}
+
+.copyright{
+
+    color:#94a3b8;
+
+    font-size:.9rem;
+
+}
+
+.footer-link{
+
+    text-decoration:none;
+
+    color:#64748b;
+
+    margin-left:20px;
+
+    transition:.3s;
+
+    font-weight:500;
+
+}
+
+.footer-link:hover{
+
+    color:#4f46e5;
+
+}

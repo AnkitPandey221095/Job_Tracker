@@ -1,0 +1,406 @@
+/* ===========================
+   HOME PAGE
+=========================== */
+
+.hero-section{
+    padding:90px 0;
+    background:linear-gradient(135deg,#f8fafc,#eef2ff);
+    overflow:hidden;
+}
+
+/* Badge */
+
+.hero-badge{
+    display:inline-block;
+    background:#eef2ff;
+    color:#4f46e5;
+    padding:8px 18px;
+    border-radius:50px;
+    font-weight:600;
+    margin-bottom:20px;
+    font-size:.9rem;
+}
+
+/* Heading */
+
+.hero-title{
+    font-size:3.5rem;
+    font-weight:700;
+    color:#0f172a;
+    line-height:1.2;
+    margin-bottom:20px;
+}
+
+.hero-title span{
+    color:#4f46e5;
+}
+
+/* Description */
+
+.hero-text{
+    font-size:1.1rem;
+    color:#64748b;
+    line-height:1.8;
+    max-width:520px;
+    margin-bottom:35px;
+}
+
+/* Buttons */
+
+.hero-buttons .btn{
+
+    padding:14px 30px;
+
+    font-weight:600;
+
+    transition:.3s;
+
+}
+
+.hero-buttons .btn-primary{
+
+    background:#4f46e5;
+
+    border:none;
+
+}
+
+.hero-buttons .btn-primary:hover{
+
+    background:#4338ca;
+
+    transform:translateY(-3px);
+
+}
+
+.hero-buttons .btn-outline-dark:hover{
+
+    transform:translateY(-3px);
+
+}
+
+/* ===========================
+   Dashboard Preview
+=========================== */
+
+.dashboard-preview{
+
+    display:flex;
+
+    justify-content:center;
+
+}
+
+.preview-card{
+
+    width:100%;
+
+    max-width:480px;
+
+    background:#ffffff;
+
+    border-radius:22px;
+
+    padding:30px;
+
+    box-shadow:0 20px 50px rgba(0,0,0,.08);
+
+    animation:floatCard 4s ease-in-out infinite;
+
+}
+
+.preview-header{
+
+    display:flex;
+
+    justify-content:space-between;
+
+    align-items:center;
+
+    margin-bottom:25px;
+
+}
+
+.preview-header h5{
+
+    margin:0;
+
+    font-weight:600;
+
+    color:#1e293b;
+
+}
+
+.stats{
+
+    display:grid;
+
+    grid-template-columns:repeat(3,1fr);
+
+    gap:15px;
+
+    margin-bottom:30px;
+
+}
+
+.stat-box{
+
+    background:#f8fafc;
+
+    border-radius:15px;
+
+    padding:20px;
+
+    text-align:center;
+
+    transition:.3s;
+
+}
+
+.stat-box:hover{
+
+    transform:translateY(-5px);
+
+    background:#eef2ff;
+
+}
+
+.stat-box h3{
+
+    color:#4f46e5;
+
+    font-size:2rem;
+
+    font-weight:700;
+
+    margin-bottom:5px;
+
+}
+
+.stat-box p{
+
+    margin:0;
+
+    color:#64748b;
+
+    font-size:.9rem;
+
+}
+
+.progress-card{
+
+    margin-top:10px;
+
+}
+
+.progress-card p{
+
+    font-weight:600;
+
+    margin-bottom:10px;
+
+    color:#334155;
+
+}
+
+.progress{
+
+    height:12px;
+
+    border-radius:50px;
+
+    background:#e2e8f0;
+
+}
+
+.progress-bar{
+
+    background:linear-gradient(90deg,#4f46e5,#6366f1);
+
+}
+
+/* ===========================
+   FEATURES
+=========================== */
+
+.features-section{
+
+    padding:90px 0;
+
+    background:#ffffff;
+
+}
+
+.feature-card{
+
+    background:#ffffff;
+
+    border-radius:20px;
+
+    padding:35px;
+
+    text-align:center;
+
+    box-shadow:0 10px 30px rgba(0,0,0,.05);
+
+    transition:.3s;
+
+    height:100%;
+
+}
+
+.feature-card:hover{
+
+    transform:translateY(-10px);
+
+    box-shadow:0 20px 40px rgba(0,0,0,.08);
+
+}
+
+.feature-card i{
+
+    font-size:3rem;
+
+    color:#4f46e5;
+
+    margin-bottom:20px;
+
+}
+
+.feature-card h4{
+
+    font-weight:600;
+
+    margin-bottom:15px;
+
+    color:#0f172a;
+
+}
+
+.feature-card p{
+
+    color:#64748b;
+
+    line-height:1.7;
+
+    margin:0;
+
+}
+
+/* ===========================
+   Animations
+=========================== */
+
+@keyframes floatCard{
+
+    0%{
+
+        transform:translateY(0);
+
+    }
+
+    50%{
+
+        transform:translateY(-10px);
+
+    }
+
+    100%{
+
+        transform:translateY(0);
+
+    }
+
+}
+
+/* ===========================
+   Responsive
+=========================== */
+
+@media (max-width:992px){
+
+    .hero-section{
+
+        text-align:center;
+
+    }
+
+    .hero-title{
+
+        font-size:2.7rem;
+
+    }
+
+    .hero-text{
+
+        margin:auto;
+
+        margin-bottom:30px;
+
+    }
+
+    .dashboard-preview{
+
+        margin-top:50px;
+
+    }
+
+}
+
+@media (max-width:768px){
+
+    .hero-section{
+
+        padding:70px 0;
+
+    }
+
+    .hero-title{
+
+        font-size:2.2rem;
+
+    }
+
+    .hero-text{
+
+        font-size:1rem;
+
+    }
+
+    .hero-buttons .btn{
+
+        width:100%;
+
+        margin-bottom:15px;
+
+    }
+
+    .hero-buttons .btn:last-child{
+
+        margin-left:0 !important;
+
+    }
+
+    .stats{
+
+        grid-template-columns:1fr;
+
+    }
+
+}
+
+@media (max-width:576px){
+
+    .preview-card{
+
+        padding:22px;
+
+    }
+
+    .feature-card{
+
+        padding:25px;
+
+    }
+
+}

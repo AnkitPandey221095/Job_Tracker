@@ -1,0 +1,139 @@
+.auth-page{
+    background:linear-gradient(135deg,#eef2ff,#f8fafc);
+}
+
+.auth-left h1{
+    font-size:3rem;
+    font-weight:700;
+    color:#0f172a;
+    line-height:1.2;
+}
+
+.auth-left p{
+    margin-top:20px;
+    color:#64748b;
+    font-size:1.1rem;
+    line-height:1.8;
+}
+
+.auth-stats{
+    display:flex;
+    gap:25px;
+    margin-top:40px;
+}
+
+.stat-item{
+    background:white;
+    padding:25px;
+    border-radius:18px;
+    box-shadow:0 15px 35px rgba(0,0,0,.06);
+}
+
+.stat-item h3{
+    color:#4f46e5;
+    font-weight:700;
+    margin-bottom:8px;
+}
+
+.auth-card{
+    background:white;
+    padding:40px;
+    border-radius:24px;
+    box-shadow:0 20px 45px rgba(0,0,0,.08);
+}
+
+.auth-card h2{
+    font-weight:700;
+}
+
+.form-control{
+    border-radius:12px;
+    padding:12px;
+    border:1px solid #dbe3ec;
+}
+
+.form-control:focus{
+    border-color:#4f46e5;
+    box-shadow:0 0 0 .2rem rgba(79,70,229,.15);
+}
+
+.input-group-text{
+    background:white;
+    border-radius:12px 0 0 12px;
+}
+
+.auth-btn{
+    padding:13px;
+    border-radius:12px;
+    font-weight:600;
+    background:#4f46e5;
+    border:none;
+    transition:.3s;
+}
+
+.auth-btn:hover{
+    background:#4338ca;
+    transform:translateY(-2px);
+}
+
+.alert{
+    border-radius:12px;
+}
+
+@media(max-width:992px){
+
+    .auth-card{
+        margin:40px 0;
+    }
+
+}
+
+
+
+/* ===========================
+   REGISTER PAGE IMPROVEMENTS
+=========================== */
+
+.input-group{
+    border-radius:12px;
+    overflow:hidden;
+}
+
+.input-group-text{
+    background:#ffffff;
+    border:1px solid #dbe3ec;
+    border-right:none;
+    color:#64748b;
+}
+
+.input-group .form-control{
+    border-left:none;
+}
+
+.input-group .btn{
+    border-left:none;
+    background:#ffffff;
+}
+
+.input-group:focus-within{
+    box-shadow:0 0 0 .2rem rgba(79,70,229,.15);
+    border-radius:12px;
+}
+
+.form-control:focus{
+    box-shadow:none;
+}
+
+.auth-card a{
+    text-decoration:none;
+    font-weight:600;
+    color:#4f46e5;
+}
+
+.auth-card a:hover{
+    color:#4338ca;
+}
+
+.alert i{
+    margin-right:8px;
+}

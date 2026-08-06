@@ -71,95 +71,216 @@ else {
 ?>
 
 
-<div class="container mt-5">
+<div class="auth-page">
 
-    <div class="row justify-content-center">
+    <div class="container">
 
-        <div class="col-md-6">
+        <div class="row justify-content-center align-items-center min-vh-100">
 
-            <div class="card shadow">
+            <!-- Left Section -->
 
-                <div class="card-header text-center">
+            <div class="col-lg-6 d-none d-lg-block">
 
-                    <h3>Create Account</h3>
+                <div class="auth-left">
+
+                    <span class="hero-badge">
+                        🎯 Join JobTrack Pro
+                    </span>
+
+                    <h1>
+                        Start Tracking Your Dream Career Today
+                    </h1>
+
+                    <p>
+                        Create your free account and manage job applications,
+                        interviews, offers, and career progress—all in one place.
+                    </p>
+
+                    <div class="auth-stats">
+
+                        <div class="stat-item">
+
+                            <h3>10K+</h3>
+
+                            <span>Registered Users</span>
+
+                        </div>
+
+                        <div class="stat-item">
+
+                            <h3>50K+</h3>
+
+                            <span>Applications Managed</span>
+
+                        </div>
+
+                    </div>
 
                 </div>
-                
-                <div class="card-body">
 
-                <?php if(!empty($error)): ?>
+            </div>
 
-                    <div class="alert alert-danger">
+            <!-- Register Card -->
 
-                <?php echo $error; ?>
+            <div class="col-lg-5 col-md-8">
 
-                    </div>
+                <div class="auth-card">
 
-                <?php endif; ?>
+                    <div class="text-center mb-4">
 
-                <?php if(!empty($success)): ?>
+                        <h2>Create Account</h2>
 
-                    <div class="alert alert-success">
-
-                <?php echo $success; ?>
+                        <p class="text-muted">
+                            Join JobTrack Pro today
+                        </p>
 
                     </div>
 
-                <?php endif; ?>
+                    <?php if(!empty($error)): ?>
+
+                        <div class="alert alert-danger">
+
+                            <i class="bi bi-exclamation-circle-fill me-2"></i>
+
+                            <?php echo $error; ?>
+
+                        </div>
+
+                    <?php endif; ?>
+
+                    <?php if(!empty($success)): ?>
+
+                        <div class="alert alert-success">
+
+                            <i class="bi bi-check-circle-fill me-2"></i>
+
+                            <?php echo $success; ?>
+
+                        </div>
+
+                    <?php endif; ?>
 
                     <form method="POST">
 
+                        <!-- Name -->
+
                         <div class="mb-3">
 
                             <label class="form-label">
+
                                 Full Name
+
                             </label>
 
-                            <input
-                                type="text"
-                                name="name"
-                                class="form-control"
-                                required>
+                            <div class="input-group">
+
+                                <span class="input-group-text">
+
+                                    <i class="bi bi-person"></i>
+
+                                </span>
+
+                                <input
+                                    type="text"
+                                    name="name"
+                                    class="form-control"
+                                    placeholder="Enter your full name"
+                                    required>
+
+                            </div>
 
                         </div>
+
+                        <!-- Email -->
 
                         <div class="mb-3">
 
                             <label class="form-label">
-                                Email
+
+                                Email Address
+
                             </label>
 
-                            <input
-                                type="email"
-                                name="email"
-                                class="form-control"
-                                required>
+                            <div class="input-group">
+
+                                <span class="input-group-text">
+
+                                    <i class="bi bi-envelope"></i>
+
+                                </span>
+
+                                <input
+                                    type="email"
+                                    name="email"
+                                    class="form-control"
+                                    placeholder="Enter your email"
+                                    required>
+
+                            </div>
 
                         </div>
+
+                        <!-- Password -->
 
                         <div class="mb-3">
 
                             <label class="form-label">
+
                                 Password
+
                             </label>
 
-                            <input
-                                type="password"
-                                name="password"
-                                class="form-control"
-                                required>
+                            <div class="input-group">
+
+                                <span class="input-group-text">
+
+                                    <i class="bi bi-lock"></i>
+
+                                </span>
+
+                                <input
+                                    type="password"
+                                    id="password"
+                                    name="password"
+                                    class="form-control"
+                                    placeholder="Create a password"
+                                    required>
+
+                                <button
+                                    class="btn btn-light border"
+                                    type="button"
+                                    onclick="togglePassword()">
+
+                                    <i id="eyeIcon"
+                                       class="bi bi-eye"></i>
+
+                                </button>
+
+                            </div>
 
                         </div>
 
                         <button
                             type="submit"
-                            class="btn btn-primary w-100">
+                            class="btn btn-primary w-100 auth-btn">
 
-                            Register
+                            Create Account
 
                         </button>
 
                     </form>
+
+                    <div class="text-center mt-4">
+
+                        Already have an account?
+
+                        <a href="login.php">
+
+                            Login
+
+                        </a>
+
+                    </div>
 
                 </div>
 
@@ -171,6 +292,27 @@ else {
 
 </div>
 
-<?php
-require_once "../includes/footer.php";
-?>
+<script>
+
+function togglePassword(){
+
+    const password=document.getElementById("password");
+    const eye=document.getElementById("eyeIcon");
+
+    if(password.type==="password"){
+
+        password.type="text";
+        eye.classList.replace("bi-eye","bi-eye-slash");
+
+    }else{
+
+        password.type="password";
+        eye.classList.replace("bi-eye-slash","bi-eye");
+
+    }
+
+}
+
+</script>
+
+<?php require_once "../includes/footer.php"; ?>
