@@ -1,3 +1,5 @@
+
+
 <div class="sidebar">
 
     <!-- Logo -->
@@ -6,6 +8,10 @@
             <i class="bi bi-briefcase-fill"></i>
             JobTrack <span>Pro</span>
         </a>
+    </div>
+
+    <div class="arrow">
+        ->
     </div>
 
     <!-- Navigation -->

@@ -26,8 +26,15 @@
 
     padding:25px 20px;
 
-    z-index:1000;
+    z-index:1;
+}
 
+.arrow{
+    position: absolute;
+    left: 0;
+    right: 0;
+    margin: auto;
+    width: 30px;
 }
 
 /* Logo */
@@ -188,7 +195,7 @@
 
 .sidebar{
 
-    transform:translateX(-100%);
+    width:0px;
 
 }
 

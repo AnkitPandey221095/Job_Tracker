@@ -3,7 +3,8 @@
 require_once "../includes/auth_check.php";
 require_once "../config/database.php";
 require_once "../includes/header.php";
-require_once "../includes/sidebar.php";
+require_once "../includes/navbar.php";
+
 
 $userId = $_SESSION["user_id"];
 
@@ -159,7 +160,7 @@ function getStatusBadge($status)
         </div>
 
         <a href="<?php echo BASE_URL; ?>jobs/create_application.php"
-           class="btn btn-primary rounded-pill px-4">
+           class="btn btn-primary rounded-pill px-4 mb-2">
 
             <i class="bi bi-plus-circle-fill me-2"></i>
 
@@ -362,3 +363,7 @@ function getStatusBadge($status)
     </div>
 
 </div>
+
+<?php
+require_once "../includes/footer.php";
+?>

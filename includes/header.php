@@ -41,8 +41,8 @@ href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.13.1/font/bootstrap-icons.m
 href="<?php echo BASE_URL; ?>assets/css/home.css">
 <link rel="stylesheet" href="<?php echo BASE_URL; ?>assets/css/footer.css">
 <link rel="stylesheet" href="<?php echo BASE_URL; ?>assets/css/auth.css">
-<link rel="stylesheet" href="<?php echo BASE_URL; ?>assets/css/sidebar.css">
-<link rel="stylesheet" href="<?php echo BASE_URL; ?>assets/css/dash.css">
+<!-- <link rel="stylesheet" href="<?php echo BASE_URL; ?>assets/css/sidebar.css"> -->
+<link rel="stylesheet" href="<?php echo BASE_URL; ?>assets/css/dashboard.css">
 
 
 </head>

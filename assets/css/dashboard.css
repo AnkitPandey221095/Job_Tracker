@@ -2,6 +2,14 @@
    DASHBOARD
 =========================== */
 
+.main-content {
+    width: 100%;
+    max-width: 100%;
+    margin: 0;
+    padding: 35px;
+    box-sizing: border-box;
+}
+
 .dashboard-header{
 
     display:flex;
@@ -189,3 +197,5 @@
 }
 
 }
+
+
